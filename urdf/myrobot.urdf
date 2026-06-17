@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<robot name="myrobot">
+
+  <material name="grey">
+    <color rgba="0.5 0.5 0.5 1"/>
+  </material>
+  <material name="yellow">
+    <color rgba="1 1 0 1"/>
+  </material>
+
+  <!-- Base -->
+  <link name="base_link">
+    <visual>
+      <geometry><cylinder length="0.1" radius="0.1"/></geometry>
+    </visual>
+    <collision>
+      <geometry><cylinder length="0.1" radius="0.1"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Arm 0 -->
+  <joint name="arm_0_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="arm_0_link"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+  </joint>
+  <link name="arm_0_link">
+    <visual>
+      <origin xyz="0 0 0.25"/>
+      <geometry><cylinder length="0.5" radius="0.05"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.25"/>
+      <geometry><cylinder length="0.5" radius="0.05"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Arm 1 -->
+  <joint name="arm_1_joint" type="revolute">
+    <parent link="arm_0_link"/>
+    <child link="arm_1_link"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+  </joint>
+  <link name="arm_1_link">
+    <visual>
+      <origin xyz="0 0 0.25"/>
+      <geometry><cylinder length="0.5" radius="0.05"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.25"/>
+      <geometry><cylinder length="0.5" radius="0.05"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Arm 2 -->
+  <joint name="arm_2_joint" type="revolute">
+    <parent link="arm_1_link"/>
+    <child link="arm_2_link"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+  </joint>
+  <link name="arm_2_link">
+    <visual>
+      <origin xyz="0 0 0.2"/>
+      <geometry><cylinder length="0.4" radius="0.05"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.2"/>
+      <geometry><cylinder length="0.4" radius="0.05"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Gripper base -->
+  <joint name="gripper_base_joint" type="fixed">
+    <parent link="arm_2_link"/>
+    <child link="gripper_base_link"/>
+    <origin xyz="0 0 0.4" rpy="0 0 0"/>
+  </joint>
+  <link name="gripper_base_link">
+    <visual>
+      <geometry><box size="0.1 0.1 0.05"/></geometry>
+    </visual>
+    <collision>
+      <geometry><box size="0.1 0.1 0.05"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Gripper jaw 1 -->
+  <joint name="gripper_1_joint" type="prismatic">
+    <parent link="gripper_base_link"/>
+    <child link="gripper_1_link"/>
+    <origin xyz="0.05 0 0.05" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="0.05" effort="5" velocity="0.1"/>
+  </joint>
+  <link name="gripper_1_link">
+    <visual>
+      <geometry><box size="0.02 0.08 0.08"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.02 0.08 0.08"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Gripper jaw 2 -->
+  <joint name="gripper_2_joint" type="prismatic">
+    <parent link="gripper_base_link"/>
+    <child link="gripper_2_link"/>
+    <origin xyz="-0.05 0 0.05" rpy="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="0" upper="0.05" effort="5" velocity="0.1"/>
+  </joint>
+  <link name="gripper_2_link">
+    <visual>
+      <geometry><box size="0.02 0.08 0.08"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.02 0.08 0.08"/></geometry>
+    </collision>
+  </link>
+
+</robot>
